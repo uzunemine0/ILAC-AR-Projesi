@@ -1,0 +1,154 @@
+/* Genel Resetleme */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    overflow: hidden;
+    background-color: #000;
+}
+
+/* --- Yükleme Ekranı --- */
+.overlay-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- AR Tarama Kılavuzu --- */
+.scan-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 99;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none; /* Altındaki kameraya dokunmayı engellemesin */
+}
+
+.scan-box {
+    width: 260px;
+    height: 260px;
+    border: 4px dashed rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    animation: pulse 2s infinite alternate;
+    margin-bottom: 20px;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); border-color: rgba(255,255,255,0.5); }
+    100% { transform: scale(1.05); border-color: #00ffcc; }
+}
+
+.scan-overlay p {
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    font-size: 1.1rem;
+    background: rgba(0,0,0,0.5);
+    padding: 8px 16px;
+    border-radius: 20px;
+}
+
+/* --- Modern Glassmorphism Bilgi Kartı --- */
+.card-container {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    z-index: 100;
+    
+    /* Cam Efekti Çekirdeği */
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    
+    padding: 20px;
+    color: #fff;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.audio-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.audio-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+    margin: 12px 0;
+}
+
+.card-body p {
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.card-body strong {
+    color: #00ffcc; /* Başlıkları belirginleştirmek için fosforlu yeşil tonu */
+}
+
+/* Yardımcı Sınıflar */
+.hidden {
+    opacity: 0;
+    transform: translate(-50%, 20px) scale(0.95) !important;
+    pointer-events: none;
+}

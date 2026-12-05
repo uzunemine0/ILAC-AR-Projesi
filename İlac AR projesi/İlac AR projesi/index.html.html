@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR İlaç Tanıtım Sistemi</title>
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="loading-screen" class="overlay-container">
+        <div class="loader-content"><div class="spinner"></div><h2>AR Sistemi Başlatılıyor...</h2></div>
+    </div>
+    <div id="scan-guide" class="scan-overlay">
+        <div class="scan-box"></div><p>İlaç kutusunu kameraya doğru tutun</p>
+    </div>
+    <div id="info-card" class="card-container hidden">
+        <div class="card-header">
+            <h2 id="ilac-adi">İlaç Adı</h2>
+            <div class="header-buttons">
+                <button id="btn-audio" class="audio-btn">🔊 Dinle</button>
+                <button id="btn-kapat" class="close-btn" style="background: rgba(255,0,0,0.4); margin-left: 8px; border: none; color: white; padding: 6px 12px; border-radius: 12px; cursor: pointer;">❌ Kapat</button>
+            </div>
+        </div>
+        <hr>
+        <div class="card-body">
+            <p><strong>Kullanım Dozu ve Şekli:</strong> <span id="ilac-doz" style="color: #ffcc00; font-weight: bold; display: inline;">-</span></p>
+            <p><strong>Kullanım Amacı:</strong> <span id="ilac-amac">-</span></p>
+            <p><strong>Kullanım Alanı:</strong> <span id="ilac-alan">-</span></p>
+            <p><strong>Etken Madde:</strong> <span id="ilac-etken">-</span></p>
+            <p><strong>Yan Etkiler:</strong> <span id="ilac-yan">-</span></p>
+        </div>
+    </div>
+    <a-scene mindar-image="imageTargetSrc: ./targets.mind; maxTrack: 3; uiLoading: #loading-screen; uiScanning: #scan-guide;" renderer="colorManagement: true, physicallyCorrectLights: true" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+        
+        <a-assets>
+            <a-asset-item id="model-ilac2" src="assets/models/ilac2.glb"></a-asset-item>
+            <a-asset-item id="model-ilac1" src="assets/models/ilac1.glb"></a-asset-item>
+            <a-asset-item id="model-ilac3" src="assets/models/arveles.glb"></a-asset-item>
+            
+            <a-asset-item id="model-kreon" src="assets/models/arveles.glb"></a-asset-item>
+            <a-asset-item id="model-dicetel" src="assets/models/Dicetel.glb"></a-asset-item>
+            <a-asset-item id="model-alerinit" src="assets/models/Alerinit.glb"></a-asset-item>
+        </a-assets>
+
+        <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+        <a-light type="ambient" intensity="1.2"></a-light>
+        <a-light type="directional" position="1 2 1" intensity="0.8"></a-light>
+
+        <a-entity id="target-ilac2" mindar-image-target="targetIndex: 1">
+            <a-gltf-model src="#model-ilac2" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
+        </a-entity>
+
+        <a-entity id="target-ilac1" mindar-image-target="targetIndex: 0">
+            <a-gltf-model src="#model-ilac1" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
+        </a-entity>
+
+        <a-entity id="target-ilac3" mindar-image-target="targetIndex: 2">
+            <a-gltf-model src="#model-ilac3" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
+        </a-entity>
+
+        <a-entity id="target-ilac4" mindar-image-target="targetIndex: 3">
+            <a-gltf-model src="#model-kreon" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
+         </a-entity>
+
+        <a-entity id="target-ilac5" mindar-image-target="targetIndex: 4">
+            <a-gltf-model src="#model-dicetel" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
+        </a-entity>
+
+        <a-entity id="target-ilac6" mindar-image-target="targetIndex: 5">
+            <a-gltf-model src="#model-alerinit" position="0 0 0" scale="0.5 0.5 0.5" rotation="0 0 0"></a-gltf-model>
+        </a-entity>
+        
+    </a-scene>
+    <script src="js/app.js"></script>
+</body>
+</html>
